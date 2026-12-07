@@ -1,0 +1,11 @@
+/**
+ * URL/query utility.
+ */
+export function normalizePhoneE164(
+  url: string,
+  params: Record<string, string | undefined | null>
+): string {
+  // TODO: Merge query parameters into url.
+  void params;
+  return url;
+}

@@ -1,0 +1,43 @@
+        /**
+         * Challenge metadata for the dashboard and detail page (challenge 021).
+         */
+        import type { ChallengeProblem } from "@/types/challenge";
+
+        export const problem: ChallengeProblem = {
+          id: "021",
+          slug: "extract-filter-label",
+          number: 21,
+          title: "Resolve display label for a filter id",
+          category: "nested-extraction",
+          difficulty: "advanced",
+          shortDescription: "Resolve display label for a filter id from nested API payloads.",
+          description: "Production APIs nest specifications, pricing, and metadata inconsistently. Extract a value with sensible fallbacks.",
+          realWorldContext: "Server components and route handlers in Next.js often map messy third-party payloads into view models.",
+          implementSummary: "Implement `extractFilterLabel` using path-style access with fallbacks.",
+          signatures: [
+  "extractFilterLabel(payload, path, fallback?): unknown"
+],
+          examples: [
+  {
+    "label": "Deep path",
+    "input": "path ['specs','engine','hp']",
+    "output": "numeric horsepower or fallback"
+  }
+] as ChallengeProblem["examples"],
+          requirements: [
+  "Traverse objects and arrays safely",
+  "Return fallback when path missing",
+  "Never throw on nullish roots"
+],
+          edgeCases: [
+  "Empty path",
+  "Array indices",
+  "Missing intermediate nodes"
+],
+          acceptanceCriteria: [
+  "Correct leaf values",
+  "Fallback behavior"
+],
+          editFiles: ["src/exercises/021-extract-filter-label/solution.ts"],
+          testCommand: "npm run check -- 021",
+        };
